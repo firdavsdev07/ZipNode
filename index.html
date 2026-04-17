@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZipNode</title>
+  </head>
+  <body class="bg-white dark:bg-neutral-950 text-black dark:text-white min-h-screen flex items-center justify-center font-mono px-4 transition-colors duration-200">
+    <div class="w-full max-w-md">
+
+      <!-- Header -->
+      <div class="flex items-start justify-between mb-8">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">ZipNode</h1>
+          <p class="text-sm text-neutral-500 mt-1">Select a file. Get a ZIP.</p>
+        </div>
+        <button id="theme-btn" class="mt-1 p-2 rounded-lg border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-sm" aria-label="Toggle theme">
+          <svg class="dark:hidden w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>
+          <svg class="hidden dark:block w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>
+        </button>
+      </div>
+
+      <!-- How it works -->
+      <div class="mb-6 border border-neutral-200 dark:border-neutral-700 rounded-lg p-4 text-sm text-neutral-500 space-y-1">
+        <p class="font-semibold text-black dark:text-white text-xs uppercase tracking-widest mb-2">How it works</p>
+        <p>1. Select a file</p>
+        <p>2. Click "Compress"</p>
+        <p>3. Your ZIP downloads automatically</p>
+      </div>
+
+      <!-- Form -->
+      <form id="form-compress" class="space-y-4">
+        <label class="flex flex-col items-center justify-center border-2 border-dashed border-neutral-300 dark:border-neutral-600 rounded-lg h-32 cursor-pointer hover:border-black dark:hover:border-white transition-colors">
+          <span id="label-text" class="text-sm text-neutral-400">Click to select a file</span>
+          <span id="file-name" class="text-sm font-medium mt-1 hidden"></span>
+          <input type="file" id="fileInput" class="hidden" />
+        </label>
+
+        <button
+          type="submit"
+          id="submit-btn"
+          class="w-full py-3 bg-black dark:bg-white text-white dark:text-black rounded-lg text-sm font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Compress
+        </button>
+      </form>
+
+      <!-- Status -->
+      <div id="status-wrap" class="mt-4 hidden">
+        <div class="w-full bg-neutral-100 dark:bg-neutral-800 rounded-full h-1">
+          <div id="status-bar" class="h-1 bg-black dark:bg-white rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+        <p id="status" class="text-sm text-neutral-500 mt-2"></p>
+      </div>
+
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
